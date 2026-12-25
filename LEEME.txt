@@ -1,0 +1,15 @@
+LAS NAVIDADES QUE QUIERO CONTIGO — EDICIÓN CON FOTOS INTEGRADAS
+
+Este sitio es un solo archivo independiente. Todas las fotografías, decoraciones, estilos y funciones están incluidos en index.html.
+
+PARA VERLO EN TU COMPUTADOR O CELULAR:
+- Abre el archivo HTML en un navegador. No requiere conexión ni carpetas extra.
+
+PARA SUBIRLO A GITHUB PAGES:
+1. Entra a tu repositorio de GitHub.
+2. Sube index.html a la raíz (reemplaza el anterior).
+3. Confirma los cambios con Commit changes.
+4. En Settings > Pages elige Deploy from a branch: main, / (root), si todavía no lo has configurado.
+5. Cuando termine la publicación, recarga la página para ver los cambios.
+
+INCLUYE: fotografía de Marian bebé con halo navideño en la primera página, árbol de lirios, dos pruebas del Polo Norte, carta de Santa, animaciones y tarjeta final.
