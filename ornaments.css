@@ -1,0 +1,97 @@
+/* Christmas scrapbook restyling – mobile first, original content & functionality preserved */
+:root{--paper:#fffaf0;--gold:#d1b581;--wine:#7b1f33;--wine-deep:#521729;--pine:#38543e;--ink:#4a3731;}
+body{background:repeating-linear-gradient(90deg,#752439 0 24px,#692035 24px 30px,#7e293d 30px 49px,#5c1b2d 49px 52px);}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.24;background:radial-gradient(ellipse at 15% 18%,#f0b1ab66,transparent 41%),radial-gradient(ellipse at 90% 80%,#f4d6a24a,transparent 50%);}
+.top-meta{padding-inline:6px;text-shadow:0 1px 6px #3c1228;}
+.book{box-shadow:0 22px 80px #240b22aa,0 0 0 1px #ffe8cd55;}
+/* Striped Christmas card cover, like a treasured postcard */
+.cover-page{background:repeating-linear-gradient(90deg,#872b3e 0 24px,#f9dfd2 24px 35px,#9a3347 35px 52px,#f8d5ca 52px 61px);padding:27px 20px 24px;min-height:calc(100svh - 105px);box-shadow:inset 0 0 0 1px #f7e0cf;border:0;gap:0;justify-content:space-around;}
+.cover-page::before{background:linear-gradient(180deg,#3f0f2228,#6c1c2907 29%,#410e1b4a);}
+.cover-page::after{content:'✦';top:31px;left:27px;opacity:.6;color:#f7e2c2;}
+.cover-stitch{inset:9px;border:1px solid #e8c8a4ad;}
+.cover-topline{color:#fffcf2;background:#5b1b2fdf;padding:9px 19px;border-radius:40px;border:1px solid #f1d6b588;font-size:10px;letter-spacing:.12em;}
+.cover-copy{order:1;background:linear-gradient(145deg,#fffdf7,#fff5e5);color:#6b1e36;width:100%;padding:33px 17px 26px;margin-top:21px;border:1px solid #dcc9ac;box-shadow:0 10px 30px #42122140, inset 0 0 0 6px #fff9f0,inset 0 0 0 7px #d8b98d66;}
+.cover-copy::before,.cover-copy::after{content:'';position:absolute;width:117px;height:111px;background:url('assets/lirios_esquina.svg') center /contain no-repeat;pointer-events:none;z-index:0;}
+.cover-copy::before{top:-39px;left:-13px;transform:rotate(-23deg)}
+.cover-copy::after{bottom:-33px;right:-14px;transform:rotate(157deg)}
+.cover-copy>*,.cover-copy h1{position:relative;z-index:1}
+.cover-copy h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.04em;font-size:clamp(36px,8.2vw,62px);line-height:1.04;color:#7b1d32;text-shadow:none;}
+.cover-copy h1 em{color:#4f644a;font-weight:400;}
+.eyebrow{color:#9b7654;font-size:10px;margin-top:2px}
+.cover-dedication{color:#7f3e46;font-size:16px;margin-bottom:0;font-style:italic;}
+.cover-illustration{order:2;height:clamp(182px,30svh,286px);max-width:300px;margin:-6px 0 -15px;z-index:3;filter:drop-shadow(0 8px 12px #421e2480)}
+.cover-tree-art{display:block;width:100%;height:100%;object-fit:contain}
+.cover-bottom{order:3;margin:10px 0 0;padding:4px 6px 12px;}
+.cover-bottom p{color:#fff5dd;text-shadow:0 1px 7px #3e142b;max-width:290px;margin:13px auto 0}
+.primary-button{border:2px solid #d1b887;background:#fff9ef;box-shadow:0 4px 0 #6e253d,0 14px 25px #4813235f;}
+/* Every letter becomes a special keepsake page */
+.paper-page{background:linear-gradient(135deg,#fffdf5,#fff6e8 49%,#fffdf7);border:8px solid transparent;border-image:repeating-linear-gradient(90deg,#f2e6d2 0 15px,#f5d2c7 15px 24px) 8;box-shadow:inset 0 0 0 2px #b89065a6,inset 0 0 0 13px #fff9ed,0 6px 24px #3e18222b;padding:45px clamp(26px,6vw,58px) 40px;}
+.paper-page::before{z-index:0;content:'';position:absolute;top:3px;right:2px;left:auto;bottom:auto;width:145px;height:156px;background:url('assets/lirios_esquina.svg') center/contain no-repeat;opacity:.82;pointer-events:none;transform:rotate(10deg)}
+.paper-page::after{content:'';position:absolute;left:0;bottom:5px;right:auto;top:auto;width:105px;height:110px;background:url('assets/lirios_esquina.svg') center/contain no-repeat;opacity:.35;transform:rotate(190deg);pointer-events:none;z-index:0;}
+.paper-page .paper-top,.paper-page .chapter-heading,.paper-page .chapter-body,.paper-page .paper-foot,.paper-page .santa-stamp,.paper-page .mini-tree-stamp{position:relative;z-index:1}
+.paper-top{border-bottom:1px solid #d7ad9366;}
+.paper-kicker{color:#915a55;font-size:9px;max-width:74%;}
+.chapter-heading{margin-top:47px;}
+.chapter-heading h2{font-family:Georgia,'Times New Roman',serif;color:#801f38;font-size:clamp(34px,7.8vw,52px);line-height:1.08;}
+.flourish{color:#ac7d47;font-size:19px;}
+.flourish:before,.flourish:after{background:linear-gradient(90deg,transparent,#a88c57,transparent);width:65px}
+.chapter-body{font-size:clamp(16px,3.8vw,18px);line-height:1.79;}
+.paragraph.wish-heading{background:linear-gradient(90deg,#f5e8da,#fbf3e8);border-left:3px solid #a46b58;color:#711c35;border-radius:0 10px 10px 0;}
+.paper-foot{color:#a5775e;border-top:1px solid #d9c5a8;}
+.santa-stamp,.evidence-stamp{color:#8c3040;border-color:#8c3040;}
+/* Mystery envelope and hidden gift remain interactive */
+.surprise-page,.gift-page{background:radial-gradient(circle at 50% 35%,#964556,#682136 57%,#3f1428 100%);border:8px solid #e2b79a;box-shadow:inset 0 0 0 1px #f5dcc6;}
+.surprise-page::before,.gift-page::before{content:'';position:absolute;top:-38px;left:-44px;width:205px;height:205px;background:url('assets/lirios_esquina.svg') center/contain no-repeat;transform:rotate(-16deg);opacity:.95;z-index:-1;}
+.surprise-page::after,.gift-page::after{content:'';position:absolute;bottom:-45px;right:-35px;width:185px;height:185px;background:url('assets/lirios_esquina.svg') center/contain no-repeat;transform:rotate(153deg);opacity:.87;z-index:-1;}
+/* Last slide – patterned red wallpaper and a cream greeting card */
+.ending-page{padding:18px 14px 22px;display:block;min-height:calc(100svh - 120px);border:0;background:repeating-linear-gradient(90deg,#83273a 0 24px,#fce5dd 24px 37px,#842638 37px 55px,#ffe8e0 55px 69px);color:#6a1e32;}
+.christmas-postcard{display:flex;flex-direction:column;align-items:center;width:100%;}
+.postcard-paper{position:relative;background:linear-gradient(140deg,#fffdfa,#fff7ed);border:1px solid #e6dac5;box-shadow:0 9px 25px #4114266a,inset 0 0 0 6px #fefcf5,inset 0 0 0 7px #ddc8ac;margin:15px 0 4px;width:100%;max-width:495px;text-align:center;padding:32px 20px 6px;}
+.postcard-paper::before{content:'';position:absolute;top:0;left:0;width:112px;height:122px;background:url('assets/lirios_esquina.svg') no-repeat center/contain;transform:translate(-24px,-24px) rotate(-19deg);pointer-events:none;}
+.postcard-paper::after{content:'';position:absolute;top:7px;right:0;width:102px;height:110px;background:url('assets/lirios_esquina.svg') no-repeat center/contain;transform:translate(14px,-21px) rotate(109deg);pointer-events:none;}
+.postcard-stars{font-size:21px;display:flex;justify-content:space-between;max-width:240px;margin:0 auto;color:#bd9953;}
+.postcard-stars .star-small{font-size:15px;color:#698164;}
+.postcard-top{font:9px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.17em;color:#9c7266;margin:8px 0 10px;}
+.postcard-title{font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(47px,13vw,77px)!important;font-weight:800!important;letter-spacing:-.055em!important;line-height:.9!important;color:#7d1b2e!important;text-shadow:1px 1px 0 #f2d5c1!important;margin:10px 0 0!important;}
+.handmade-divider{display:flex;align-items:center;justify-content:center;color:#c6a06d;margin:22px auto 12px;max-width:190px;gap:8px;font-size:20px;}
+.handmade-divider::before,.handmade-divider::after{content:'';width:65px;border-top:1px solid #d1b689}
+.postcard-message{font-family:Georgia,'Times New Roman',serif;color:#70263d;font-size:clamp(20px,5.1vw,26px);font-weight:400;font-style:italic;line-height:1.32;max-width:370px;margin:12px auto 9px;text-wrap:balance;}
+.postcard-message em{font-weight:bold;font-style:italic;color:#8b2437;}
+.postcard-message-small{color:#91655e;font-size:12px;line-height:1.5;max-width:290px;margin:13px auto 0;}
+.postcard-tree-wrap{width:min(100%,340px);height:clamp(285px,45svh,422px);margin:4px auto -2px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 6px 6px #502a2a33)}
+.postcard-tree-wrap img{height:100%;width:100%;object-fit:contain;object-position:bottom;}
+.postcard-heart{color:#45bafa;font-size:27px;line-height:1;transform:rotate(-8deg);margin:0 auto 7px;text-shadow:0 2px 5px #3d9bba33;}
+.postcard-signature{font-size:13px;line-height:1.6;color:#795047;margin:5px auto 21px;font-style:italic;}
+.postcard-signature span{font-weight:bold;}
+.ending-page .replay-button{border:1px solid #d7b17b;color:#5e2035;background:#fff7e7;border-radius:40px;padding:13px 20px;margin:14px auto 7px;box-shadow:0 7px 16px #47172d55;font-size:12px;}
+@media(max-width:460px){
+ .cover-page{padding:17px 12px 20px;min-height:calc(100svh - 98px)}
+ .cover-topline{padding:7px 14px;font-size:9px}
+ .cover-copy{padding:30px 11px 22px;margin-top:14px}
+ .cover-copy h1{font-size:clamp(35px,9.1vw,45px)}
+ .cover-copy::before,.cover-copy::after{width:95px;height:95px}
+ .cover-illustration{height:clamp(170px,28svh,242px);margin-top:-12px;margin-bottom:-16px}
+ .cover-dedication{font-size:14px;padding-inline:7px}
+ .paper-page{padding:38px 23px 33px;border-width:7px}
+ .paper-page::before{width:100px;height:110px;right:-5px;top:5px}
+ .paper-page::after{width:85px;height:85px}
+ .chapter-heading{margin-top:41px}
+ .chapter-heading h2{font-size:clamp(32px,8.5vw,39px)}
+ .chapter-body{font-size:16px}
+ .ending-page{padding:12px 10px 24px}
+ .postcard-paper{padding:27px 17px 4px;margin-top:6px}
+ .postcard-paper::before{width:85px;height:90px}
+ .postcard-paper::after{width:80px;height:87px}
+ .postcard-title{font-size:clamp(43px,12vw,56px)!important}
+ .postcard-message{font-size:clamp(20px,5.2vw,23px)}
+ .postcard-tree-wrap{height:clamp(260px,39svh,330px);}
+ .postcard-signature{font-size:12px;margin-bottom:16px}
+}
+@media(max-width:350px){.cover-copy h1{font-size:32px}.cover-copy{padding-inline:8px}.cover-illustration{height:170px}.postcard-title{font-size:43px!important}.paper-page{padding-left:17px;padding-right:17px}.postcard-message{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.cover-tree-art,.postcard-tree-wrap img{animation:none}}
+/* Keep the opening button free of artwork on narrow phone screens. */
+.cover-illustration{display:flex;flex:0 0 auto;align-items:center;justify-content:center;max-height:clamp(178px,28svh,260px);height:clamp(178px,28svh,260px);}
+.cover-tree-art{display:block;height:100%!important;width:auto!important;max-width:100%!important;object-fit:contain;}
+.cover-bottom{position:relative;z-index:6;}
+@media(max-width:460px){.cover-illustration{height:clamp(160px,25svh,222px);max-height:clamp(160px,25svh,222px);margin:0;}.cover-tree-art{height:100%!important;width:auto!important;}.cover-copy{margin-top:10px}.cover-bottom{margin-top:12px}}
+@media(max-height:690px) and (max-width:460px){.cover-illustration{height:146px;max-height:146px}.cover-copy h1{font-size:34px}.cover-copy{padding:24px 10px 18px}.cover-bottom p{margin-top:8px}}

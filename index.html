@@ -1,115 +1,206 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7e9dc">
-<meta name="description" content="Una carta especial para Almendrita.">
-<title>Para mi Almendrita 💌</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--wine:#a23d63;--ink:#493d38;--gold:#b79555;--paper:#fffdf7;--rose:#f8e5e6}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(19px,2vw,22px);line-height:1.8;background:#ead7c5 url("assets/fondo-floral.webp") center/cover fixed no-repeat}
-body:before{content:"";position:fixed;inset:0;background:linear-gradient(135deg,#fff5e7a8,#fceaf0a1);pointer-events:none;z-index:-1}
-button,a{font:inherit}
-.music-toggle{position:fixed;z-index:8;top:20px;right:22px;border:1px solid #a5866d50;border-radius:999px;padding:11px 17px;background:#fffaf0eF;color:#55463c;box-shadow:0 8px 24px #59402c22;font:500 13px Manrope,sans-serif;cursor:pointer;transition:transform .2s,background .2s}
-.music-toggle:hover{transform:translateY(-2px);background:white}
-.music-panel{position:fixed;z-index:8;right:22px;top:74px;width:min(340px,calc(100vw - 32px));padding:12px;border-radius:18px;background:#fffaf2;box-shadow:0 14px 42px #44302235;border:1px solid #d3bda4}
-.music-panel[hidden]{display:none}
-.music-panel p{font:12px/1.5 Manrope,sans-serif;margin:4px 5px 10px}
-.music-panel iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
-.music-panel a{display:block;margin:8px 5px 2px;color:var(--wine);font:12px Manrope,sans-serif}
-.page{width:min(780px,calc(100% - 32px));margin:72px auto 54px}
-.letter{position:relative;overflow:hidden;padding:clamp(28px,6vw,70px) clamp(23px,7vw,76px) 52px;background:var(--paper);border:1px solid #e7d9bd;border-radius:5px 5px 18px 18px;box-shadow:0 24px 70px #4e352a40,0 3px 9px #77533116}
-.letter:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#b1a18305 0,#b1a18305 1px,transparent 1px,transparent 5px);pointer-events:none}
-.ornament{position:absolute;color:#b79555;opacity:.88;font-size:36px;line-height:1}
-.ornament.top{top:18px;left:20px}
-.ornament.bottom{right:20px;bottom:18px;transform:rotate(180deg)}
-.kicker{margin:0 0 4px;color:var(--wine);font:700 11px/1.6 Manrope,sans-serif;letter-spacing:.24em;text-transform:uppercase}
-h1{margin:0 0 29px;color:var(--wine);font:clamp(46px,8vw,68px)/1.05 "Great Vibes",cursive;font-weight:400}
-.months{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:6px 13px;border:1px solid #ecd7c7;border-radius:999px;background:#fff7ef;color:#82604e;font:12px Manrope,sans-serif}
-.months span{color:#cb6681}
-.letter-copy{position:relative;z-index:1;margin:0;font-size:clamp(19px,2.25vw,23px);line-height:1.78;text-align:left;white-space:pre-line}
-.letter-copy::first-letter{float:left;margin:8px 8px 0 0;color:#aa4d70;font-size:3.05em;line-height:.78}
-.photo-wrap{position:relative;width:min(330px,84%);margin:38px auto 34px;padding:12px 12px 48px;background:white;box-shadow:0 12px 24px #54412e28;transform:rotate(-2deg);transition:transform .35s}
-.photo-wrap:hover{transform:rotate(0) scale(1.02)}
-.photo-wrap:before{content:"";position:absolute;top:-13px;left:38%;width:82px;height:26px;background:#eecad7b0;transform:rotate(4deg)}
-.photo-wrap img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.photo-caption{position:absolute;right:14px;bottom:8px;color:#806557;font:17px "Great Vibes",cursive}
-.signoff{text-align:right;margin-top:8px}
-.signoff p{margin:0}
-.signoff .with-love{font-style:italic;font-size:17px}
-.signature{color:var(--wine);font:clamp(43px,8vw,60px)/1.15 "Great Vibes",cursive}
-.signature strong{font-weight:400}
-.love-line{margin-top:8px!important;color:#76595a;font-size:19px}
-.seal{display:inline-grid;place-items:center;width:43px;height:43px;margin-left:8px;border-radius:50%;color:#fff8f3;background:radial-gradient(circle at 35% 30%,#e77589,#a92f55 70%);font:20px Manrope,sans-serif;box-shadow:inset 0 0 0 3px #e995a8,inset 0 0 0 5px #b83c5d,0 3px 6px #5c253333;vertical-align:middle}
-.footer-note{margin:19px 0 0;text-align:center;color:#fff9f0;font:11px Manrope,sans-serif;text-shadow:0 1px 6px #5b3c39}
-.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
-.petal{position:absolute;top:-8vh;width:13px;height:19px;border-radius:80% 10% 80% 10%;background:linear-gradient(145deg,#fff4ef,#d88ca2);opacity:.65;animation:fall linear infinite}
-.petal:nth-child(1){left:8%;animation-duration:19s;animation-delay:-8s}
-.petal:nth-child(2){left:19%;animation-duration:22s;animation-delay:-15s;transform:scale(.7)}
-.petal:nth-child(3){left:31%;animation-duration:17s;animation-delay:-4s;transform:scale(.85)}
-.petal:nth-child(4){left:47%;animation-duration:24s;animation-delay:-19s;transform:scale(.65)}
-.petal:nth-child(5){left:63%;animation-duration:20s;animation-delay:-11s}
-.petal:nth-child(6){left:78%;animation-duration:18s;animation-delay:-6s;transform:scale(.75)}
-.petal:nth-child(7){left:91%;animation-duration:25s;animation-delay:-17s;transform:scale(.9)}
-@keyframes fall{0%{translate:0 -5vh;rotate:0}45%{translate:36px 48vh;rotate:200deg}100%{translate:-24px 110vh;rotate:480deg}}
-@media(max-width:600px){body{background-attachment:scroll}.page{margin-top:80px}.letter{padding:38px 24px 42px}.ornament.top{top:11px;left:12px;font-size:27px}.ornament.bottom{right:12px;bottom:12px;font-size:27px}.music-toggle{top:12px;right:12px}.music-panel{top:62px;right:12px}.photo-wrap{margin:30px auto}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="petals" aria-hidden="true"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
-<button class="music-toggle" id="music-toggle" aria-expanded="false" aria-controls="music-panel">♫ &nbsp; Toca para escuchar</button>
-<div class="music-panel" id="music-panel" hidden>
-<p><strong>Stubborn Love</strong> · The Lumineers</p>
-<div id="player-slot"></div>
-<a href="https://www.youtube.com/watch?v=UJWk_KNbDHo" target="_blank" rel="noopener noreferrer">Abrir el video oficial en YouTube ↗</a>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#661e35"><meta name="description" content="Un pequeño regalo de Navidad para Marian, hecho con todo mi amor.">
+  <title>Las Navidades que quiero contigo — Para Marian</title>
+  <link rel="icon" href="assets/corazon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ornaments.css">
+</head><body>
+<div id="snow" class="snow-layer" aria-hidden="true"></div>
+<div class="background-branch left" aria-hidden="true">❧</div><div class="background-branch right" aria-hidden="true">❧</div>
+<div class="app-shell"><div class="top-meta"><span>✦ &nbsp; Un regalo para Marian</span><span>Navidad 2026</span></div>
+<main id="book" class="book" aria-live="polite"><section class="page cover-page active" data-page="0" aria-label="Portada de Las Navidades que quiero contigo">
+  <div class="cover-stitch" aria-hidden="true"></div>
+  <div class="cover-topline">24 de diciembre <span aria-hidden="true">✦</span> solo para ti</div>
+  <div class="cover-illustration" aria-hidden="true"><img class="cover-tree-art" src="assets/arbol_lirios.png" alt=""></div>
+  <div class="cover-copy"><p class="eyebrow">Un regalo escrito con todo mi amor</p><h1>Las Navidades<br>que quiero <em>contigo</em></h1><p class="cover-dedication">Para mi almendrita, en esta Navidad.</p></div>
+  <div class="cover-bottom"><button class="primary-button open-book" type="button" data-goto="1">Abrir mi regalo <span aria-hidden="true">→</span></button><p>Hecho con mucho amor, por tu pastelito de chocolate <span class="blue-heart">♥</span></p></div>
+</section>
+<section class="page paper-page" data-page="1" aria-label="De una Navidad a otra" hidden>
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="paper-top"><span class="paper-kicker">Capítulo 01 · Lo que cambió</span><span class="page-ornament" aria-hidden="true">❄</span></div>
+      <div class="chapter-heading"><h2 tabindex="-1">De una Navidad a otra</h2><div class="flourish" aria-hidden="true"><span>✦</span></div></div>
+      <figure class="memory-photo-card first-page-photo">
+        <img src="assets/marian_bebe_navidad.png" alt="Foto de Marian bebé con un marco navideño y un halo de angelito" loading="lazy">
+        <figcaption>Mi angelita desde chiquita 🩵</figcaption>
+      </figure>
+      <div class="chapter-body"><p class="paragraph salutation">Godita:</p>
+<p class="paragraph">Es increíble lo mucho que puede cambiar la vida de una persona en tan solo un año.</p>
+<p class="paragraph">Si alguien me hubiera dicho la Navidad pasada que llegaría a sentir una felicidad tan inmensa, tan bonita y tan difícil de explicar como la que siento hoy, probablemente no le habría creído.</p>
+<p class="paragraph">Nunca imaginé que una sola persona pudiera cambiar tantas cosas en mi vida, que una sonrisa pudiera convertirse en mi lugar favorito o que unos ojos pudieran hacerme sentir que, por un instante, todo en el mundo está bien.</p>
+<p class="paragraph emphasis">Y entonces llegaste tú.</p>
+<p class="paragraph">Aunque a veces me cueste encontrar las palabras correctas, aunque no siempre sea tan expresivo como quisiera, necesito que sepas que has hecho de mi vida algo muchísimo más bonito de lo que alguna vez imaginé.</p>
+<p class="paragraph">Y qué curioso, almendrita, porque antes pensaba que eso de ver la vida color de rosa era solamente una forma de hablar.</p>
+<p class="paragraph">Pero ahora que estoy contigo, empiezo a pensar que tal vez sí existe.</p></div>
+      
+      <div class="paper-foot" aria-hidden="true">✧ <span>Para mi almendrita</span> ✧</div>
+      </section>
+<section class="page paper-page" data-page="2" aria-label="Esta Navidad no quiero nada" hidden>
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="paper-top"><span class="paper-kicker">Capítulo 02 · Mi regalo</span><span class="page-ornament" aria-hidden="true">✧</span></div>
+      <div class="chapter-heading"><h2 tabindex="-1">Esta Navidad no quiero nada</h2><div class="flourish" aria-hidden="true"><span>✦</span></div></div>
+      <div class="chapter-body"><p class="paragraph">Este año, si alguien me preguntara qué quiero de Navidad, creo que por primera vez en mi vida podría responder con toda sinceridad:</p>
+<p class="paragraph emphasis">Nada.</p>
+<p class="paragraph">No porque no tenga deseos, sino porque siento que la vida ya me dio muchísimo más de lo que alguna vez me atreví a pedir.</p>
+<p class="paragraph">Me regaló las veces que me perdí en tu risa, los momentos en los que me quedé mirándote sin que te dieras cuenta, tus abrazos, tus chistes bobitos y esa forma tan tuya de hacer que hasta los días más normales se conviertan en algo especial.</p>
+<p class="paragraph">Me regaló la dicha de poder conocerte de una manera que antes solo podía imaginar.</p>
+<p class="paragraph">Y aunque no tengo la vida perfecta, ni todos los regalos del mundo, tengo la suerte de poder amarte.</p>
+<p class="paragraph">Y créeme, amorcito de mi vida, que eso para mí vale muchísimo más que cualquier cosa que pudiera encontrar debajo de un árbol de Navidad.</p></div>
+      
+      <div class="paper-foot" aria-hidden="true">✧ <span>Para mi almendrita</span> ✧</div>
+      </section>
+<section class="page paper-page" data-page="3" aria-label="Mis tres deseos" hidden>
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="paper-top"><span class="paper-kicker">Capítulo 03 · Para nosotros</span><span class="page-ornament" aria-hidden="true">✶</span></div>
+      <div class="chapter-heading"><h2 tabindex="-1">Mis tres deseos</h2><div class="flourish" aria-hidden="true"><span>✦</span></div></div>
+      <div class="chapter-body"><p class="paragraph">Pero si esta Navidad pudiera pedirle tres deseos a la vida, creo que sabría exactamente cuáles escoger.</p>
+<p class="paragraph wish-heading">Mi primer deseo sería poder amarte cada segundo que me quede de vida.</p>
+<p class="paragraph">Amarte cuando estemos felices, cuando todo parezca sencillo y cuando no podamos dejar de reírnos. Pero también aprender a amarte en los días difíciles, cuando las cosas no salgan como queremos y cuando necesites un abrazo más que mil palabras.</p>
+<p class="paragraph">Porque no quiero quererte solamente cuando todo esté bien. Quiero aprender a estar contigo de verdad, en cada una de las versiones que nos traiga la vida.</p>
+<p class="paragraph wish-heading">Mi segundo deseo sería pasar esta y muchísimas Navidades más a tu lado.</p>
+<p class="paragraph">Quisiera que algún día tuviéramos un arbolito que nos acompañara durante muchos años.</p>
+<p class="paragraph">Que cada 24 de diciembre lo adornáramos juntos, que fuera testigo de cómo cambiamos, de cómo dejamos de ser aquellos dos jóvenes que apenas estaban aprendiendo a amar y nos convertimos, poquito a poquito, en las personas que siempre soñamos ser.</p>
+<p class="paragraph">Que nos viera crecer, madurar, cumplir nuestras metas y, si la vida nos regala esa oportunidad, formar una familia.</p>
+<p class="paragraph">Me gusta imaginar que algún día miraremos ese mismo arbolito, ya con unos cuantos años encima, y recordaremos todas las Navidades que hemos pasado juntos.</p>
+<p class="paragraph">Y pensar que hubo una primera Navidad en la que yo ya soñaba con todo eso.</p>
+<p class="paragraph wish-heading">Mi tercer deseo sería convertirme en alguien que sepa amarte cada día mejor.</p>
+<p class="paragraph emphasis">Porque tú, Marian, eres fuego.</p>
+<p class="paragraph">Eres ese fuego que me da calor cuando siento que todo a mi alrededor está demasiado frío. Esa pequeña luz que aparece cuando las cosas se vuelven oscuras y que, sin darse cuenta, me ayuda a encontrar el camino.</p>
+<p class="paragraph">Tienes una forma de ser tan bonita, tan llena de vida, que a veces todavía me pregunto cómo tuve tanta suerte de encontrarte.</p>
+<p class="paragraph emphasis">Y yo quiero aprender a cuidar ese fuego.</p>
+<p class="paragraph">No quiero apagarlo con mis errores ni hacer que pierdas esa alegría tan tuya que me enamoró desde el principio.</p>
+<p class="paragraph">Quiero aprender a amarte con toda la ternura, la pasión y el cariño que mereces. No solamente diciéndote cuánto te amo, sino haciendo que puedas sentirlo en las cosas pequeñas, incluso en aquellas que a veces me cuesta hacer bien.</p></div>
+      <div class="mini-tree-stamp" aria-hidden="true">✦ &nbsp; ∞ &nbsp; ✦</div>
+      <div class="paper-foot" aria-hidden="true">✧ <span>Para mi almendrita</span> ✧</div>
+      </section>
+<section class="page paper-page" data-page="4" aria-label="Antes de que termine el año" hidden>
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="paper-top"><span class="paper-kicker">Capítulo 04 · Lo que siento</span><span class="page-ornament" aria-hidden="true">✦</span></div>
+      <div class="chapter-heading"><h2 tabindex="-1">Antes de que termine el año</h2><div class="flourish" aria-hidden="true"><span>✦</span></div></div>
+      <div class="chapter-body"><p class="paragraph">Y antes de que termine esta carta, quiero pedirte perdón.</p>
+<p class="paragraph">Perdón por las veces que te hice sentir triste, por mis errores, por los momentos en los que no supe escucharte y por todas aquellas cosas que pude haber hecho mejor.</p>
+<p class="paragraph">Sé que decir que te amo no borra lo que hice mal. Y tampoco quiero que mis palabras se conviertan en promesas bonitas que después se quedan en el aire.</p>
+<p class="paragraph">Quiero que el próximo año puedas sentir, en mis acciones, cuánto deseo mejorar y cuánto me importa cuidarte.</p>
+<p class="paragraph">Y aun con todo lo que hemos vivido, hay algo que me parece curioso.</p>
+<p class="paragraph">Podría decirte que espero que el próximo año sea mejor que este, pero entonces me pregunto:</p>
+<p class="paragraph">¿Cómo podría pedir un año mejor, si este fue el año en el que pude vivir tantas cosas maravillosas contigo?</p>
+<p class="paragraph">No fue un año sin errores, pero fue un año que nunca cambiaría por otro. Porque en medio de tantas cosas, tuve la suerte de compartir mi vida contigo.</p>
+<p class="paragraph emphasis">Y eso lo hizo mágico, especial e inolvidable.</p>
+<p class="paragraph">Así que esta Navidad solo quiero darte las gracias.</p>
+<p class="paragraph">Por existir, por llegar a mi vida, por todas las veces que me has hecho sonreír y por cada pequeño instante que, sin saberlo, has convertido en uno de mis recuerdos favoritos.</p>
+<p class="paragraph">Ojalá la vida sea tan bonita con nosotros como tú has sido con la mía.</p>
+<p class="paragraph">Y ojalá que, cuando seamos viejitos y miremos hacia atrás, todavía podamos recordar esta Navidad como una de las primeras páginas de una historia que nunca dejamos de escribir.</p>
+<p class="paragraph greeting">Feliz Navidad, mi almendrita.</p>
+<p class="paragraph signoff">Te amo muchísimo…</p>
+<p class="paragraph signoff">Mucho, mucho.</p>
+<p class="paragraph signoff">Tu pastelito de chocolate. 🩵</p></div>
+      
+      <div class="paper-foot" aria-hidden="true">✧ <span>Para mi almendrita</span> ✧</div>
+      </section>
+<section class="page surprise-page" data-page="5" aria-label="Sorpresa: una carta del Polo Norte" hidden>
+ <div class="surprise-inner"><p class="small-label">Pensaste que ya había terminado...</p><span class="surprise-star" aria-hidden="true">✧</span><h2 tabindex="-1">Pero llegó<br><em>otra carta.</em></h2><p>Un sobre muy especial apareció entre las cartas del Polo Norte, y viene dirigido a ti.</p>
+ <button class="envelope-button" id="open-santa" type="button" aria-label="Abrir el sobre de Santa Claus"><span class="envelope-back"><span class="envelope-top"></span><span class="envelope-front"></span><span class="wax-seal">S</span></span></button>
+ <p class="tap-hint">Toca el sobre para abrirlo</p><span class="santa-sender">Remitente: Santa Claus · Polo Norte</span></div>
+</section>
+<section class="page paper-page" data-page="6" aria-label="Una carta desde el Polo Norte" hidden>
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="paper-top"><span class="paper-kicker">Correspondencia especial · 24 de diciembre</span><span class="page-ornament" aria-hidden="true">✉</span></div>
+      <div class="chapter-heading"><h2 tabindex="-1">Una carta desde el Polo Norte</h2><div class="flourish" aria-hidden="true"><span>✦</span></div></div>
+      <div class="chapter-body"><p class="paragraph salutation">Querida Marian:</p>
+<p class="paragraph">¡Jo, jo, jo! 🎅🏻</p>
+<p class="paragraph">Esta Navidad sucedió algo bastante extraño en el Polo Norte.</p>
+<p class="paragraph">Como cada año, estaba revisando las cartas de todos los niños (y de algunas personas que ya están muy grandecitas para seguir pidiendo tantas cosas), cuando noté que la tuya no había llegado.</p>
+<p class="paragraph">Pero, para mi sorpresa, recibí una carta de alguien más. Un muchacho llamado Steven, que parecía tener algo muy importante que contarme.</p>
+<p class="paragraph">Su carta decía lo siguiente:</p>
+<div class="inner-envelope"><div class="inner-envelope-label">La carta que llegó al Polo Norte</div><blockquote class="steven-letter"><p class="paragraph">«Querido Santa Claus:</p>
+<p class="paragraph">Este año no quiero pedirte absolutamente nada para mí. Quisiera pedirte algo para alguien mucho más especial.</p>
+<p class="paragraph">Se llama Marian y es el amor de mi vida, la mujer con la que quisiera compartir todos los años que me quedan.</p>
+<p class="paragraph">Santa, no sabes lo preciosa que es. Es una mujer tan increíble que a veces ni siquiera encuentro las palabras para describirla. Su presencia es tan cálida, tan bonita y tan especial que cuando estoy con ella siento una tranquilidad que no había encontrado en ninguna otra parte. Es de esas personas con las que quisieras detener el tiempo para repetir un mismo instante una y otra vez.</p>
+<p class="paragraph">Pero tengo un pequeño problema, Santa.</p>
+<p class="paragraph">Resulta que lo que tiene de hermosa también lo tiene de chistosita. Y la niña se confundió y creyó que YO era Papá Noel.</p>
+<p class="paragraph">¡JA!</p>
+<p class="paragraph">Como la ve me entregó su cartica como si yo tuviera un trineo, ocho renos y una fábrica de regalos escondida en el patio.</p>
+<p class="paragraph">¡JAJAJAJA! ¡Ella cree que yo cago plata! ¿Que tal?</p>
+<p class="paragraph">Pero bueno, Santa, algo tengo que poder hacer, ¿no?</p>
+<p class="paragraph">Y después de pensarlo mucho, tomé una decisión.</p>
+<p class="paragraph">No quiero pedirte nada para mí. Lo único que quiero es que esta Navidad ilumines su sonrisa de la misma manera en la que ella ilumina mi vida cada instante.</p>
+<p class="paragraph">Quiero que sea feliz, que sus ojitos brillen de emoción y que nunca le falten motivos para sonreír.</p>
+<p class="paragraph">Porque, Santa, si hay alguien en este mundo que merece todas las cosas bonitas que la vida pueda ofrecer, es ella.</p>
+<p class="paragraph">Con mucho cariño,</p>
+<p class="paragraph">Steven».</p></blockquote></div></div>
+      <p class="santa-stamp">Polo Norte · Oficina de deseos especiales</p>
+      <div class="paper-foot" aria-hidden="true">✧ <span>Para mi almendrita</span> ✧</div>
+      </section>
+<section class="page paper-page" data-page="7" aria-label="Santa tiene algo que contarte" hidden>
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="paper-top"><span class="paper-kicker">Correspondencia especial · Continuación</span><span class="page-ornament" aria-hidden="true">✉</span></div>
+      <div class="chapter-heading"><h2 tabindex="-1">Santa tiene algo que contarte</h2><div class="flourish" aria-hidden="true"><span>✦</span></div></div>
+      <div class="chapter-body"><p class="paragraph">Bueno, Marian...</p>
+<p class="paragraph">Tengo que admitir que, después de leer semejante carta, me quedé pensando un buen rato.</p>
+<p class="paragraph">He recibido millones de cartas a lo largo de mi vida. Algunas piden juguetes, otras bicicletas, celulares o viajes alrededor del mundo.</p>
+<p class="paragraph">Pero no todos los días recibo una carta de alguien que no quiere absolutamente nada para sí mismo y que solamente desea ver feliz a la persona que ama.</p>
+<p class="paragraph">Así que tomé una decisión.</p>
+<p class="paragraph emphasis">Este año voy a cumplir el deseo de Steven.</p>
+<p class="paragraph">Y quiero contarte algo: él me pidió que te dijera que te ama muchísimo, mucho, mucho, mucho. Aunque, viendo lo larga que era su carta, creo que eso ya había quedado bastante claro.</p>
+<p class="paragraph">Por eso, mi querida Marian, debajo del arbolito encontrarás un pequeño detalle.</p>
+<p class="paragraph">Pero quiero aclararte algo muy importante.</p>
+<p class="paragraph emphasis">Ese regalo no es de Santa Claus para Marian.</p>
+<p class="paragraph">Es de aquel niño que estuvo años mirandote de lejos, detrás de ti en clase de español, tratando de estar contigo en cada partido del curso y tratando de estar cerca de ti a cada segundo que podia y sin imaginar que años después estaría escribiéndome una carta para pedir por tu felicidad.</p>
+<p class="paragraph">Es de la persona que te mira y todavía encuentra nuevas razones para enamorarse de ti.</p>
+<p class="paragraph emphasis">Es de tu pastelito de chocolate.</p>
+<p class="paragraph">Y créeme, Marian, aunque yo tenga un taller lleno de duendes, jamás podría fabricar algo tan bonito como el amor que ese muchacho siente por ti.</p>
+<p class="paragraph">Te mando un abrazo muy cálido desde el Polo Norte.</p>
+<p class="paragraph">Y espero que el próximo año vuelva a recibir una carta de Steven. Porque tengo la sospecha de que, mientras tú seas feliz, él seguirá pidiendo exactamente lo mismo.</p>
+<p class="paragraph">Aunque, por favor, que se consiga un trabajo y se ponga a ahorrar, porque yo también tengo un presupuesto y esa costumbre tuya de creer que uno caga plata ya me está preocupando.</p>
+<p class="paragraph greeting">¡Feliz Navidad, Marian! 🎄🩵</p>
+<p class="paragraph">Con cariño,</p>
+<p class="paragraph">Santa Claus.</p>
+<p class="paragraph postscript">P. D.: Dicen las malas lenguas que tu novio se portó más o menos este año y esta en la lista de niños groseros, pero como te ama tanto, decidí darle una oportunidad espero que tu le des la oportunidad de que te ame toda la vida. Jo, jo, jo.</p></div>
+      <div class="santa-signature">Santa Claus <span aria-hidden="true">✦</span></div>
+      <div class="paper-foot" aria-hidden="true">✧ <span>Para mi almendrita</span> ✧</div>
+      </section>
+<section class="page paper-page evidence-page" data-page="8" aria-label="Pruebas adjuntas del Polo Norte" hidden>
+ <div class="paper-grain" aria-hidden="true"></div><div class="paper-top"><span class="paper-kicker">Expediente reservado n.º 2412</span><span class="page-ornament">✦</span></div>
+ <div class="chapter-heading"><h2 tabindex="-1">Pruebas del caso</h2><div class="flourish"><span>❦</span></div></div>
+ <div class="chapter-body"><p class="paragraph">Como en el Polo Norte nos tomamos muy en serio estas cosas, decidimos revisar los documentos de este curioso caso. Y sí, encontramos pruebas.</p>
+ <div class="evidence-stamp">ARCHIVO CONFIDENCIAL</div>
+ <button class="photo-print" type="button" data-photo="assets/prueba_1.webp" data-caption="Prueba 01 · De Marian para Steven"><span class="tape tape-left" aria-hidden="true"></span><img src="assets/prueba_1.webp" alt="Fotografía de un cuaderno decorado donde se lee 'De: Marian, Para: Steven'" loading="lazy"><span class="photo-caption"><strong>Prueba 01</strong> · La cartica tenía destinatario.</span></button>
+ <button class="photo-print tilted" type="button" data-photo="assets/prueba_2.webp" data-caption="Prueba 02 · Lista de deseos de Marian"><span class="tape tape-right" aria-hidden="true"></span><img src="assets/prueba_2.webp" alt="Fotografía de la lista escrita a mano con los deseos de Navidad de Marian" loading="lazy"><span class="photo-caption"><strong>Prueba 02</strong> · Lista de deseos encontrada.</span></button>
+ <p class="tiny-caption">Toca las fotografías para verlas más grandes.</p>
+ <p class="verdict">Conclusión oficial: Marian confundió a Steven con Papá Noel. <span aria-hidden="true">🎅🏻</span></p><p class="paragraph">Y aunque todavía no sabemos si Steven caga plata, sí tenemos pruebas de que te ama muchísimo, mucho, mucho. <span class="blue-heart">♥</span></p></div>
+ <div class="paper-foot">✧ <span>Archivo del Polo Norte</span> ✧</div>
+</section>
+<section class="page gift-page" data-page="9" aria-label="Un último detalle debajo del árbol" hidden>
+ <div class="gift-halo"></div><div class="gift-content"><p class="small-label">Una última cosita, Marian...</p><h2 tabindex="-1">Hay un regalo<br><em>para ti.</em></h2>
+ <p>No viene de mí, sino de ese niño que lleva tanto tiempo encontrando motivos para enamorarse de ti.</p>
+ <div class="gift-tree" aria-hidden="true"><svg viewBox="0 0 230 240"><path d="M115 16L58 96h22l-43 61h30L29 208h172l-39-51h30l-44-61h23Z" fill="#2c5847" stroke="#c9af79" stroke-width="2"/><path d="M114 6l7 13 14 2-10 10 2 14-13-7-12 7 2-14-10-10 14-2Z" fill="#e9c98e"/><path d="M67 156q46 24 94 0M83 100q33 15 64 0M55 195q58 29 118-1" stroke="#edd7a5" stroke-width="2" fill="none"/><g fill="#e3c47e"><circle cx="109" cy="92" r="4"/><circle cx="71" cy="170" r="4"/><circle cx="145" cy="174" r="4"/></g><g fill="#c77983"><circle cx="130" cy="138" r="5"/><circle cx="93" cy="188" r="5"/></g></svg></div>
+ <button id="open-gift" class="gift-box" type="button" aria-expanded="false" aria-controls="gift-note" aria-label="Abrir el regalo"><span class="gift-lid"></span><span class="gift-base"><span class="gift-ribbon"></span></span></button>
+ <p class="tap-hint" id="gift-hint">Toca el regalito</p>
+ <div class="gift-note" id="gift-note" hidden><p>Debajo del arbolito te espera un pequeño detalle, pero mi regalo más grande siempre será poder verte feliz.</p><strong>Con todo mi amor, Steven.</strong><span class="blue-heart"> ♥</span></div>
+ </div>
+</section>
+<section class="page ending-page" data-page="10" aria-label="Tarjeta final de Navidad" hidden>
+  <div class="christmas-postcard">
+    <div class="postcard-paper">
+      <div class="postcard-stars" aria-hidden="true"><span>✦</span><span class="star-small">✧</span><span>✦</span></div>
+      <p class="postcard-top">una última carta para mi almendrita</p>
+      <h2 tabindex="-1" class="postcard-title">FELIZ<br>NAVIDAD</h2>
+      <div class="handmade-divider" aria-hidden="true"><span>❧</span></div>
+      <p class="postcard-message">Esta es solo una de las <em>muchas Navidades</em> que quiero pasar contigo.</p>
+      <p class="postcard-message-small">Y ojalá que cada una sea aún más bonita que la anterior.</p>
+      <div class="postcard-tree-wrap"><img src="assets/arbol_lirios.png" alt="Árbol de Navidad con un lazo rojo vino y lirios blancos" loading="lazy"></div>
+      <div class="postcard-heart" aria-label="Corazón azul">♥</div>
+      <p class="postcard-signature">Te amo muchísimo... mucho, mucho.<br><span>Tu pastelito de chocolate.</span></p>
+    </div>
+    <button type="button" class="replay-button" data-goto="0">Volver a leer nuestra historia <span aria-hidden="true">↺</span></button>
+  </div>
+</section></main>
+<nav class="page-controls" id="page-controls" aria-label="Navegación del libro" hidden>
+  <button type="button" class="nav-btn" id="previous" aria-label="Página anterior"><span aria-hidden="true">←</span> Anterior</button>
+  <div class="progress-wrap"><div class="progress-bar"><span id="progress-fill"></span></div><span id="progress-label">1 / 10</span></div>
+  <button type="button" class="nav-btn nav-next" id="next">Siguiente <span aria-hidden="true">→</span></button>
+</nav>
+<footer class="app-footer">Hecho para Marian, con todo mi amor <span class="blue-heart">♥</span></footer>
 </div>
-<main class="page">
-<article class="letter">
-<span class="ornament top" aria-hidden="true">❧</span>
-<span class="ornament bottom" aria-hidden="true">❧</span>
-<p class="kicker">Una carta para ti</p>
-<h1>Almendrita,</h1>
-<p class="months"><span>♥</span> Ocho meses juntos</p>
-<p class="letter-copy">Godita cuando empezamos a salir fui la persona más feliz del universo hoy han pasado 8 meses y lo sigo siendo pero tu ya no eres la mujer más feliz y aunque a ti no te parezca a mi me importa y me pone triste porque yo te dije que te iba a hacer la mujer más feliz que te iba a dar solo alegría y que te iba a dar todo lo que te mereces al parecer no estoy ni cerca y eso me pone demasiado triste, godita yo no te voy a dar la felicidad que te mereces o si lo logro antes de eso te estoy haciendo demasiado daño y tu no te mereces eso, a mi me gustaria que fueras super feliz y por eso Marian Stefani Patalagua te pido que por ultima vez me des una ayuda porque yo no estoy podiendo simplemente soy un patan por naturaleza y me siento perdido marian yo se que cometo los mismos errores pero simplemente es en algunos casos porque soy un distraído y en otros porque no pienso que te vaya a molestar me volví un mentiroso cuando odiaba las mentiras y pues aunque no me creas ni que me llamo steven te prometo que no te voy a decir mas mentiras. Si tu estas dispuesta hablemos mañana y ayudame por favor yo me esfuerzo en serio godita porque de verdad eres la primera mujer de la que me enamoro de esta forma y de la cual no quiero para de conocer cada día.</p>
-<figure class="photo-wrap">
-<img src="assets/foto-nosotros.webp" alt="Steven y Almendrita juntos, en una fotografía de recuerdo">
-<figcaption class="photo-caption">Un recuerdo nuestro</figcaption>
-</figure>
-<div class="signoff">
-<p class="with-love">Con amor,</p>
-<p class="signature"><strong>De Steven</strong> <span class="seal" aria-hidden="true">♥</span></p>
-<p class="love-line">Te amo muchismo mucho mucho 🩵</p>
-</div>
-</article>
-<p class="footer-note">Hecha con mucho amor, para ti.</p>
-</main>
-<script>
-const toggle=document.getElementById('music-toggle');
-const panel=document.getElementById('music-panel');
-const slot=document.getElementById('player-slot');
-let loaded=false;
-toggle.addEventListener('click',()=>{
-  const opening=panel.hidden;
-  panel.hidden=!opening;
-  toggle.setAttribute('aria-expanded',String(opening));
-  toggle.innerHTML=opening?'♫ &nbsp; Ocultar canción':'♫ &nbsp; Toca para escuchar';
-  if(opening&&!loaded){
-    const frame=document.createElement('iframe');
-    frame.title='Stubborn Love de The Lumineers, video oficial';
-    frame.allow='autoplay; encrypted-media; picture-in-picture';
-    frame.allowFullscreen=true;
-    frame.src='https://www.youtube-nocookie.com/embed/UJWk_KNbDHo?autoplay=1&rel=0';
-    slot.append(frame);
-    loaded=true;
-  }
-});
-</script>
-</body>
-</html>
+<dialog id="photo-dialog" class="photo-dialog" aria-label="Fotografía ampliada"><button type="button" id="close-photo" class="close-photo" aria-label="Cerrar fotografía">×</button><figure><img id="dialog-img" alt=""><figcaption id="dialog-caption"></figcaption></figure></dialog>
+<script src="script.js" defer></script>
+</body></html>
